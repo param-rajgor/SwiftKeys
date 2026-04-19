@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useGameStore } from './store/gameStore'
 import { Canvas } from './components/Canvas'
 import { ResultsOverlay } from './components/ResultsOverlay'
@@ -6,6 +6,9 @@ import { TierIndicator } from './components/TierIndicator'
 
 export function App() {
   const { phase, elapsedMs, wpm, accuracy, hasSelectedMode, setMode } = useGameStore()
+  
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [mobileInputValue, setMobileInputValue] = useState('')
 
   useEffect(() => {
     let interval: number
@@ -18,23 +21,50 @@ export function App() {
   }, [phase])
 
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return
-      if (['Escape', 'Tab', 'Enter', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return
-      if (e.key === ' ' || e.key === 'Backspace') e.preventDefault()
-      
-      const store = useGameStore.getState()
-      if (!store.hasSelectedMode) return
+    if (hasSelectedMode && (phase === 'idle' || phase === 'active')) {
+      inputRef.current?.focus()
+    }
+  }, [hasSelectedMode, phase])
 
-      store.handleKeydown(e.key)
-      if (store.phase === 'active') {
-        store.updateMetrics(0)
-      }
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Unidentified') return
+    if (e.ctrlKey || e.metaKey || e.altKey) return
+    if (['Escape', 'Tab', 'Enter', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return
+
+    e.preventDefault()
+
+    const store = useGameStore.getState()
+    if (!store.hasSelectedMode) return
+
+    store.handleKeydown(e.key)
+    if (store.phase === 'active') {
+      store.updateMetrics(0)
+    }
+  }
+
+  const handleMobileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value
+    const store = useGameStore.getState()
+    if (!store.hasSelectedMode) return
+
+    if (val.length > mobileInputValue.length) {
+      const char = val.slice(-1)
+      store.handleKeydown(char)
+    } else if (val.length < mobileInputValue.length) {
+      store.handleKeydown('Backspace')
     }
     
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [])
+    setMobileInputValue(val)
+    if (store.phase === 'active') {
+      store.updateMetrics(0)
+    }
+  }
+
+  const handleContainerClick = () => {
+    if (hasSelectedMode) {
+      inputRef.current?.focus()
+    }
+  }
 
   const timeLeft = Math.max(0, 60 - Math.floor(elapsedMs / 1000))
   const minutes = Math.floor(timeLeft / 60)
@@ -60,6 +90,21 @@ export function App() {
 
   return (
     <div className={`w-full min-h-screen py-12 px-6 flex justify-center transition-colors duration-300 ${isActive ? 'bg-obsidian text-parchment' : 'bg-parchment text-obsidian'}`}>
+      
+      {/* Hidden Mobile Input Layer */}
+      <input
+        ref={inputRef}
+        type="text"
+        className="opacity-0 absolute left-[-9999px] top-0 pointer-events-none"
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck="false"
+        value={mobileInputValue}
+        onChange={handleMobileChange}
+        onKeyDown={handleKeyDown}
+      />
+
       <div className="w-full max-w-[1200px] flex flex-col md:flex-row gap-8 justify-center">
         
         {/* Main Typing Canvas */}
@@ -70,12 +115,12 @@ export function App() {
             </h1>
           </header>
 
-          <main className="relative isolate min-h-[240px]">
+          <main className="relative isolate min-h-[240px]" onClick={handleContainerClick}>
             <div className="max-w-[720px]">
               {!hasSelectedMode && phase === 'idle' ? (
                 <div className="flex flex-col items-center justify-center p-8 bg-parchment-2 border border-parchment-3 space-y-6 min-h-[240px]">
-                   <h2 className="text-4xl font-display text-obsidian tracking-wide uppercase">Select Difficulty</h2>
-                   <div className="flex gap-4 mt-4 w-full">
+                   <h2 className="text-4xl font-display text-obsidian tracking-wide uppercase text-center">Select Difficulty</h2>
+                   <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full">
                      <button onClick={() => setMode(1)} className="flex-1 py-4 bg-obsidian text-parchment font-mono tracking-widest uppercase hover:bg-mid transition-colors text-sm">Simple</button>
                      <button onClick={() => setMode(3)} className="flex-1 py-4 bg-obsidian text-parchment font-mono tracking-widest uppercase hover:bg-mid transition-colors text-sm">Medium</button>
                      <button onClick={() => setMode(5)} className="flex-1 py-4 bg-obsidian text-parchment font-mono tracking-widest uppercase hover:bg-mid transition-colors text-sm">Hard</button>
@@ -86,7 +131,6 @@ export function App() {
               )}
             </div>
             
-            {/* Dark texture overlay - 3% opacity per specs, only when active */}
             {isActive && (
               <div 
                 className="absolute inset-0 pointer-events-none opacity-[0.03]" 
