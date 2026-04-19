@@ -41,7 +41,7 @@ interface GameState {
   theme: 'light' | 'dark'
 
   // Actions
-  setMode: (tier: number) => void
+  setMode: (tier: 1 | 2 | 3 | 4 | 5 | 6) => void
   loadPassage: () => Promise<void>
   appendPassage: () => Promise<void>
   handleKeydown: (key: string) => void
@@ -72,7 +72,7 @@ export const useGameStore = create<GameState>()(
       theme: 'light',
       usedPassages: {},
 
-      setMode: (tier: number) => {
+      setMode: (tier: 1 | 2 | 3 | 4 | 5 | 6) => {
         set({ tier, hasSelectedMode: true, phase: 'idle' })
         get().loadPassage()
       },
