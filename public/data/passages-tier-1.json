@@ -1,0 +1,14 @@
+[
+  {
+    "id": "t1-1",
+    "tier": 1,
+    "source": "Aesop",
+    "text": "The quick brown fox jumps over the lazy dog. A slow turtle watched the fox and wondered why it was in such a hurry. The sun was hot and the shade was cool under the large oak tree. Sometimes it is better to walk slowly than to sprint and get tired quickly."
+  },
+  {
+    "id": "t1-2",
+    "tier": 1,
+    "source": "Standard Sample",
+    "text": "Apples are very good for you. They have vitamins that help you grow strong and healthy. If you eat an apple every day, you might feel better and have more energy to play games with your friends outside in the bright sunshine."
+  }
+]

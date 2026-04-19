@@ -1,0 +1,14 @@
+[
+  {
+    "id": "t2-1",
+    "tier": 2,
+    "source": "Nature Documentary",
+    "text": "The majestic bald eagle soared high above the misty mountain peaks, scanning the winding river below for any signs of movement. Its sharp eyesight allows it to spot a fish from hundreds of feet in the air. Diving down at incredible speeds, it relies on precise timing and agility to secure its next meal without getting pulled under the current."
+  },
+  {
+    "id": "t2-2",
+    "tier": 2,
+    "source": "Technology Blog",
+    "text": "Every morning, people wake up and immediately check their electronic devices. We have become heavily dependent on these tiny glowing screens to connect with friends, read the daily news, and plan our schedules. While it is very convenient, some experts suggest taking screen breaks to rest your eyes and improve overall mental health."
+  }
+]

@@ -1,0 +1,439 @@
+﻿SwiftKeys
+Adaptive Typing Speed Game
+Product Requirements Document  ·  v1.0
+Prepared for: Product & Engineering Teams
+Status: Draft — Ready for Review
+Target Audience: College Students & Professional Workers
+1. Executive Summary
+SwiftKeys is a browser-based adaptive typing speed game designed for college students and professional workers who want an accurate, real-time measure of their typing performance. Unlike static typing tests, SwiftKeys evolves with you — as your WPM and accuracy improve, the content difficulty scales up automatically, ensuring you are always challenged at the right level.
+Product Vision
+To be the most honest, adaptive, and engaging typing assessment tool — one that grows with the user and provides genuinely actionable performance data rather than a static snapshot.
+The game presents the user with a passage of text and a 60-second countdown. Characters are highlighted in real-time as the user types — green for correct, red for incorrect. Live WPM and accuracy are calculated continuously. At the end of each session, an adaptive algorithm evaluates performance and selects a harder or easier passage for the next round.
+2. Goals & Objectives
+2.1 Product Goals
+Provide an accurate, real-time typing assessment experience with per-keystroke feedback.
+Deliver a self-adjusting difficulty system that keeps users engaged without overwhelming or boring them.
+Offer clear, meaningful end-of-session analytics that users can act on.
+Maintain a clean, distraction-free interface that respects the user's focus.
+Be accessible on any modern browser — no installation, no account required to start.
+2.2 Business Goals
+Acquire a loyal user base of students and professionals seeking skill improvement.
+Achieve strong word-of-mouth through a genuinely useful core experience.
+Build a foundation for a premium tier (detailed history, leaderboards, personalized training plans).
+Establish SwiftKeys as a trusted benchmark tool for typing performance.
+2.3 Non-Goals (Out of Scope for v1.0)
+Mobile native apps (iOS / Android).
+Multiplayer / real-time race modes.
+Full user account system with cloud-synced history.
+Custom passage upload by users.
+Accessibility features for assistive input devices (deferred to v1.2).
+3. Target Users & Personas
+3.1 Primary Persona — The College Student
+Attribute
+Detail
+Name
+Priya, 20 — Computer Science Sophomore
+Goal
+Improve typing speed before internship season; impress recruiters with fast note-taking
+Pain Point
+Existing tools feel too easy after a few sessions; no sense of progression
+Behaviour
+Uses laptop 6+ hours a day; comfortable in browser; competitive by nature
+Device
+MacBook / Windows Laptop, Chrome / Firefox
+Session Length
+5–15 minutes per sitting, multiple times a week
+3.2 Secondary Persona — The Professional Worker
+Attribute
+Detail
+Name
+Arjun, 32 — Project Manager at a Consulting Firm
+Goal
+Increase documentation speed; reduce errors in client-facing emails
+Pain Point
+Never formally trained to type; feels inaccurate under time pressure
+Behaviour
+Uses computer 8 hours a day; values efficiency; low tolerance for fluff
+Device
+Windows Desktop, dual monitor setup, Chrome
+Session Length
+Quick 5-minute check during lunch or between meetings
+4. User Stories
+4.1 Core Gameplay
+ID
+As a…
+I want to…
+So that…
+Priority
+US-01
+User
+See a paragraph of text and a 60-second timer when I load the game
+I can start practicing immediately
+P0
+US-02
+User
+See each character highlighted as I type it — green if correct, red if wrong
+I get instant feedback on every keystroke
+P0
+US-03
+User
+See my live WPM and accuracy update continuously as I type
+I can monitor my performance in real time
+P0
+US-04
+User
+Have the text scroll or advance as I type past the visible window
+I am never blocked by the viewport
+P0
+US-05
+User
+See the timer counting down from 60 seconds prominently
+I can manage my pace
+P0
+US-06
+User
+Receive a results screen at the end of 60 seconds
+I can see my final WPM, accuracy, and error count
+P0
+US-07
+User
+Start a new game immediately from the results screen
+I can practice again without friction
+P0
+4.2 Adaptive Difficulty
+ID
+As a…
+I want to…
+So that…
+Priority
+US-08
+User
+Have the difficulty of subsequent passages adjust based on my accuracy and WPM
+I am always challenged at an appropriate level
+P0
+US-09
+User
+Be notified when my difficulty level changes (e.g., 'Level Up!')
+I feel rewarded for improvement
+P1
+US-10
+User
+See which difficulty tier I am currently on
+I have a sense of my standing
+P1
+US-11
+User
+Experience harder vocabulary and sentence structures at higher difficulty
+The challenge feels genuine and meaningful
+P0
+US-12
+User
+Have difficulty reduce if my accuracy drops below a threshold
+I do not get stuck and discouraged
+P0
+4.3 Performance & Analytics
+ID
+As a…
+I want to…
+So that…
+Priority
+US-13
+User
+See a breakdown of my errors per character at the end of a session
+I know which letters I consistently mistype
+P1
+US-14
+User
+See a WPM trend chart across my last 5 sessions (local storage)
+I can track my progress over time
+P2
+US-15
+User
+Copy or share my results score
+I can show friends or teammates my performance
+P2
+US-16
+User
+See the number of words correctly typed vs. total words attempted
+I have a granular view of my accuracy
+P1
+4.4 Settings & Customisation
+ID
+As a…
+I want to…
+So that…
+Priority
+US-17
+User
+Choose between Light and Dark themes
+I can type comfortably in my preferred environment
+P1
+US-18
+User
+Select the starting difficulty manually before a session
+I can warm up at an easier level intentionally
+P2
+US-19
+User
+Mute the keystroke sound effects if any are present
+I can practice in quiet environments
+P2
+US-20
+User
+Reset my local session history
+I can start fresh after sharing a device
+P2
+5. Feature Specification
+5.1 Timer System
+60-second countdown timer displayed prominently at the top of the screen.
+Timer starts on the user's first keystroke — never starts automatically.
+Timer displays in MM:SS format; turns amber below 10 seconds, red below 5 seconds.
+When timer reaches zero, all keyboard input is blocked and the results overlay appears.
+A subtle progress bar beneath the timer visually depletes as time runs out.
+5.2 Text Rendering & Input Engine
+Each character in the passage is rendered as an individual, interactive span element.
+A blinking cursor (caret) indicates the current active character position.
+Correct keystrokes: character turns green with a subtle fade-in animation.
+Incorrect keystrokes: character turns red, background tints to a soft crimson.
+Backspace is supported; corrected characters revert to their neutral state.
+The text block scrolls smoothly upward as the user progresses past line endings.
+The active line is always centred in the view — previous lines dim to 40% opacity.
+Text wraps naturally at word boundaries; no mid-word line breaks.
+5.3 Live WPM & Accuracy Calculation
+WPM Formula
+WPM = (Correct Characters Typed ÷ 5) ÷ Elapsed Time in Minutes. This is the gross WPM standard used by industry benchmarks (TypeRacer, Monkeytype).
+Accuracy Formula
+Accuracy (%) = (Correct Characters ÷ Total Characters Typed) × 100. Calculated on every keystroke and displayed to one decimal place.
+WPM and accuracy are recalculated on every keystroke event (debounced at 50 ms for performance).
+Both metrics are displayed in large, legible numbers below the timer — no clutter.
+WPM changes animate with a subtle count-up effect for motivational feedback.
+5.4 Adaptive Difficulty Engine
+The difficulty engine operates between sessions — it does not change mid-session. After each completed 60-second round, the algorithm evaluates the user's performance against thresholds and selects the passage for the next session accordingly.
+Difficulty Tier
+Label
+WPM Range (typical)
+Accuracy Threshold
+Content Characteristics
+1
+Beginner
+< 30 WPM
+Any
+Short sentences, common vocabulary, no punctuation-heavy passages
+2
+Elementary
+30–45 WPM
+≥ 80%
+Moderate sentence length, basic punctuation, simple vocabulary
+3
+Intermediate
+45–60 WPM
+≥ 85%
+Longer passages, mixed punctuation, moderate vocabulary complexity
+4
+Advanced
+60–80 WPM
+≥ 88%
+Complex sentences, varied punctuation, less common words
+5
+Expert
+80–100 WPM
+≥ 90%
+Dense paragraphs, technical vocabulary, compound-complex sentences
+6
+Master
+> 100 WPM
+≥ 93%
+Literary prose, rare vocabulary, maximal punctuation density
+Tier Progression Rules
+Tier Up: User must meet both the WPM and accuracy threshold for their current tier in a single session.
+Tier Down: If accuracy falls below (current tier threshold − 10%) in any session, drop one tier.
+Tier Hold: If WPM or accuracy are borderline (within 5% of threshold), tier stays the same.
+Consecutive Success: Two consecutive sessions at threshold triggers an additional +1 tier jump (fast-track).
+Tier is persisted in localStorage between browser sessions.
+5.5 Passage Library
+Minimum of 150 unique passages distributed across 6 difficulty tiers (25 per tier).
+Passages sourced from: public domain literature, science journalism, philosophy excerpts, and professional writing samples.
+No passage is repeated until the entire tier pool is exhausted (shuffle without replacement).
+Passages are 80–200 words in length, calibrated to difficulty tier.
+No passage contains offensive, politically charged, or distressing content.
+5.6 Results Screen
+Appears as a modal overlay immediately when the timer ends.
+Displays: Final WPM, Accuracy %, Words Typed, Errors Made, Difficulty Tier Reached.
+Indicates whether the user levelled up, dropped a tier, or held steady.
+Includes a session WPM-over-time sparkline (sampled every 10 seconds during the session).
+Action buttons: 'Play Again' (same tier) and 'Next Challenge' (advance tier if eligible).
+6. UX & Design Requirements
+6.1 Layout
+Single-page application — no page loads during play.
+Primary viewport: centred typing area (max-width 720 px), flanked by the metrics panel.
+Mobile-responsive (min 375 px) — metrics stack below the text area.
+No navigation, ads, or extraneous elements during an active session.
+6.2 Typography
+Passage text: monospaced font (JetBrains Mono or similar) at 18–20 px for precise character tracking.
+UI labels and metrics: clean geometric sans-serif (e.g., DM Sans or Outfit).
+WPM and accuracy figures rendered at 40–48 px for instant legibility.
+Minimum contrast ratio of 4.5:1 for all text (WCAG AA compliance).
+6.3 Colour States
+State
+Character Colour
+Background Tint
+Meaning
+Untyped
+Neutral grey (#64748B)
+None
+Character not yet reached
+Active cursor
+Black / White (theme)
+Accent underline
+Current character to type
+Correct
+Green (#16A34A)
+Subtle green tint
+Keystroke matched
+Incorrect
+White / Light
+Red (#DC2626)
+Keystroke mismatch
+Corrected
+Neutral grey
+None
+Backspaced and now pending re-type
+6.4 Animations & Feedback
+Keystroke animation: 80 ms colour transition per character — fast enough to feel instant.
+Timer pulse animation at ≤ 10 seconds to create urgency without distraction.
+Level-up notification: brief toast message (2 seconds, top-centre) — non-blocking.
+Results screen slides in from bottom with 300 ms ease-out — no jarring cuts.
+7. Technical Requirements
+7.1 Frontend
+Built with React 18+ (functional components, hooks only).
+State management: React Context or Zustand (no Redux for v1.0 — overkill).
+Styling: Tailwind CSS + CSS custom properties for theming.
+Performance target: < 50 ms input latency from keydown to visual feedback on P95 devices.
+Bundle size target: < 200 KB gzipped.
+No external analytics or tracking libraries in v1.0.
+7.2 Data Persistence
+All user data (tier, session history, theme preference) stored in localStorage.
+No backend, no user accounts, no data collection in v1.0.
+localStorage keys namespaced under swiftkeys_ to avoid conflicts.
+Data schema versioned; migrations handled gracefully on schema changes.
+7.3 Browser Support
+Chrome 110+, Firefox 110+, Safari 15+, Edge 110+.
+No IE11 support.
+Keyboard input handling via KeyboardEvent.key — not deprecated keyCode.
+7.4 Passage Delivery
+All passages bundled as a JSON file (passages.json) — no runtime API calls.
+JSON is split-chunked by difficulty tier to allow lazy loading if bundle size grows.
+Passage selection algorithm runs client-side with a seeded pseudo-random shuffle.
+8. Success Metrics
+8.1 Engagement Metrics (measured at 30 / 90 days post-launch)
+Metric
+Definition
+Target (30d)
+Target (90d)
+Session Completion Rate
+Sessions where user types until timer ends ÷ Sessions started
+≥ 65%
+≥ 72%
+Return Rate (D7)
+Users who play again within 7 days of first session
+≥ 35%
+≥ 42%
+Sessions per User per Week
+Average sessions across active users
+≥ 3
+≥ 4
+Difficulty Tier Progression
+% of users who advance at least 1 tier within 10 sessions
+≥ 50%
+≥ 65%
+Session Abandonment Rate
+Sessions exited before 30 seconds of play
+≤ 20%
+≤ 15%
+8.2 Performance Metrics (technical health)
+Metric
+Target
+Input Latency (P95)
+< 50 ms from keydown to character highlight
+First Contentful Paint
+< 1.5 s on 4G connection
+Time to Interactive
+< 2.5 s on mid-range device
+Crash / Error Rate
+< 0.5% of sessions encounter a JS error
+Lighthouse Score
+≥ 90 (Performance, Accessibility, Best Practices)
+8.3 Qualitative Success Indicators
+User feedback (via optional post-session 1-question survey) rates the difficulty system as 'appropriately challenging' in ≥ 70% of responses.
+Net Promoter Score ≥ 40 within 90 days of launch.
+At least 3 organic shares or blog mentions within first 60 days.
+Zero critical accessibility complaints in first 30 days.
+9. Milestones & Suggested Timeline
+Milestone
+Deliverable
+Suggested Duration
+M1 — Foundation
+Project scaffold, design system, basic text rendering, character highlighting (correct/incorrect), timer
+Week 1–2
+M2 — Core Loop
+Live WPM + accuracy engine, text scrolling, session end detection, results screen
+Week 3–4
+M3 — Adaptive Engine
+Difficulty tier system, passage library (v1 — 60 passages), tier progression logic, localStorage persistence
+Week 5–6
+M4 — Polish & UX
+Animations, dark/light theme, level-up toasts, mobile responsiveness, error character analytics
+Week 7–8
+M5 — QA & Launch
+Cross-browser testing, Lighthouse audit, performance profiling, soft launch
+Week 9–10
+10. Open Questions & Risks
+10.1 Open Questions
+Should backspacing across word boundaries be penalised? (Some users may consider it a cheat.)
+Should the timer pause if the browser tab loses focus, or continue running?
+What is the fallback if localStorage is unavailable (private browsing mode)?
+Should capitalization errors (e.g., typing 'the' instead of 'The') count as an error?
+Is a word defined as 5 characters (standard WPM) or whitespace-delimited (intuitive)?
+10.2 Risks
+Passage Library Depth: 150 passages may feel shallow for power users (> 50 sessions). Mitigation: Plan a v1.1 passage expansion drop 60 days post-launch.
+Difficulty Calibration: Initial thresholds are estimates — real-world data may require re-tuning. Mitigation: A/B test tier boundaries in first 30 days.
+Monospaced Font Loading: JetBrains Mono adds ~80 KB to bundle. Mitigation: Preload with font-display: swap; fallback to system monospace.
+localStorage Quota: Storing long session history could hit storage limits on shared devices. Mitigation: Cap history to last 30 sessions and prune older entries.
+11. Appendix
+11.1 Glossary
+Term
+Definition
+WPM
+Words Per Minute — a standardised typing speed metric where one 'word' = 5 characters
+Gross WPM
+WPM calculated on all keystrokes, including errors
+Net WPM
+Gross WPM minus a penalty for uncorrected errors (used in some benchmarks)
+Accuracy
+Ratio of correct characters to total characters typed, expressed as a percentage
+Adaptive Difficulty
+System that automatically adjusts the challenge level based on measured user performance
+Caret
+The blinking cursor indicating the user's current typing position in the passage
+Tier
+A named difficulty level within the SwiftKeys progression system (Beginner → Master)
+localStorage
+Browser-native key-value storage that persists data between sessions without a server
+11.2 Comparable Products & Differentiation
+Product
+Strength
+SwiftKeys Advantage
+Monkeytype
+Highly customisable, clean UI
+Adaptive difficulty — Monkeytype is static per session
+TypeRacer
+Competitive multiplayer
+Solo-focused accuracy lens; no race pressure for learners
+10FastFingers
+Large community, language support
+Better per-character feedback and difficulty progression
+Keybr
+Letter-frequency based training
+Real passages for authentic reading + typing context
+End of Document
+SwiftKeys PRD v1.0  ·  All rights reserved
